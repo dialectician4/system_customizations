@@ -20,6 +20,5 @@ return Config
    :append(require('config.general'))
    :append(require('config.launch'))
    :append(require('config.opacity'))
-   :append({ window_background_opacity = 0.75 })
    .options
 -- return {}

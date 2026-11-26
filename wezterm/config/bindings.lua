@@ -7,6 +7,13 @@ local mod = {}
 
 mod.CMD_MOD = 'ALT|SHIFT'
 
+local function toggle_opacity(window)
+   local overrides = window:get_config_overrides() or {}
+   local current_opacity = window:effective_config().window_background_opacity or 1
+   overrides.window_background_opacity = current_opacity < 1 and 1 or 0.75
+   window:set_config_overrides(overrides)
+end
+
 if platform.is_mac then
    mod.SUPER = 'CMD_MOD'
    mod.SUPER_REV = 'SUPER|CTRL'
@@ -18,12 +25,12 @@ end
 -- stylua: ignore
 local keys = {
    -- misc/useful --
-   { key = 'F1', mods = 'NONE', action = 'ActivateCopyMode' },
-   { key = 'F2', mods = 'NONE', action = act.ActivateCommandPalette },
+   { key = 'F1',    mods = 'NONE',      action = 'ActivateCopyMode' },
+   { key = 'F2',    mods = 'NONE',      action = wezterm.action_callback(toggle_opacity) },
    { key = 'Space', mods = mod.CMD_MOD, action = act.ActivateCommandPalette },
-   { key = 'Tab', mods = mod.CMD_MOD, action = act.ShowLauncher },
-   { key = 'F3', mods = 'NONE', action = act.ShowLauncher },
-   { key = 'F4', mods = 'NONE', action = act.ShowLauncherArgs({ flags = 'FUZZY|TABS' }) },
+   { key = 'Tab',   mods = mod.CMD_MOD, action = act.ShowLauncher },
+   { key = 'F3',    mods = 'NONE',      action = act.ShowLauncher },
+   { key = 'F4',    mods = 'NONE',      action = act.ShowLauncherArgs({ flags = 'FUZZY|TABS' }) },
    {
       key = 'F5',
       mods = 'NONE',
@@ -85,7 +92,7 @@ local keys = {
 
    -- window: zoom window
    {
-      key = '-',
+      key = '_',
       mods = mod.CMD_MOD,
       action = wezterm.action_callback(function(window, _pane)
          local dimensions = window:get_dimensions()
@@ -98,7 +105,7 @@ local keys = {
       end)
    },
    {
-      key = '=',
+      key = '+',
       mods = mod.CMD_MOD,
       action = wezterm.action_callback(function(window, _pane)
          local dimensions = window:get_dimensions()
@@ -151,7 +158,7 @@ local keys = {
       }),
    },
    {
-      key = 'b',
+      key = 'B',
       mods = mod.CMD_MOD,
       action = wezterm.action_callback(function(window, _pane)
          backdrops:toggle_focus(window)

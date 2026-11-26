@@ -833,7 +833,7 @@ require('lazy').setup({
     -- },
     keys = {
       {
-        '<leader>aa',
+        '<leader>ra',
         function()
           vim.cmd.RustLsp { 'codeAction' }
         end,
@@ -841,7 +841,7 @@ require('lazy').setup({
         desc = '[a]ction - RustAnalyzer Code [a]ctions',
       },
       {
-        '<leader>ah',
+        '<leader>rh',
         function()
           vim.cmd.RustLsp { 'hover', 'actions' }
           vim.cmd.RustLsp { 'hover', 'actions' }
@@ -850,7 +850,7 @@ require('lazy').setup({
         desc = '[a]ction - [h]over Actions',
       },
       {
-        '<leader>ac',
+        '<leader>rc',
         function()
           vim.cmd.RustLsp 'openCargo'
         end,
@@ -859,7 +859,7 @@ require('lazy').setup({
         -- TODO: Have this open Cargo.toml in a separate (floating) buffer
       },
       {
-        '<leader>aD',
+        '<leader>rD',
         function()
           vim.cmd.RustLsp { 'relatedDiagnostics' }
         end,
@@ -867,7 +867,7 @@ require('lazy').setup({
         desc = '[a]ction - All [D]iagnostics',
       },
       {
-        '<leader>ad',
+        '<leader>rd',
         function()
           vim.cmd.RustLsp { 'renderDiagnostic', 'current' }
         end,
@@ -875,7 +875,7 @@ require('lazy').setup({
         desc = '[a]ction - Local [d]iagnostics',
       },
       {
-        '<leader>ae',
+        '<leader>re',
         function()
           vim.cmd.RustLsp { 'explainError' }
         end,
@@ -883,7 +883,7 @@ require('lazy').setup({
         desc = '[a]ction - [e]xplain Errors',
       },
       {
-        '<leader>am',
+        '<leader>rm',
         function()
           vim.cmd.RustLsp { 'expandMacro' }
         end,
@@ -891,7 +891,7 @@ require('lazy').setup({
         desc = '[a]ction - [m]acro Expansion',
       },
       {
-        '<leader>ao',
+        '<leader>ro',
         function()
           vim.cmd.RustLsp { 'openDocs' }
         end,
@@ -899,7 +899,7 @@ require('lazy').setup({
         desc = '[a]ction - [o]pen docs.rs Docs',
       },
       {
-        '<leader>aj',
+        '<leader>rj',
         function()
           vim.cmd.RustLsp { 'joinLines' }
         end,
@@ -1700,6 +1700,18 @@ vim.keymap.set('n', '<leader>ts', function()
   }
   vim.api.nvim_set_current_win(og_win)
 end, { desc = 'Open sidebar' })
+
+vim.keymap.set('n', '<leader>ac1', function()
+  vim.cmd.colorscheme 'cyberdream'
+end, { desc = 'Colorscheme - Cyberdream (Transparent)' })
+
+vim.keymap.set('n', '<leader>ac2', function()
+  vim.cmd.colorscheme 'miniblue'
+end, { desc = 'Colorscheme - miniblue' })
+
+vim.keymap.set('n', '<leader>ac3', function()
+  vim.cmd.colorscheme 'minicyan'
+end, { desc = 'Colorscheme - minicyan' })
 
 vim.opt.laststatus = 3
 vim.opt.splitkeep = 'screen'
